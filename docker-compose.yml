@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: notes_mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - notes_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: notes_backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: mongodb://admin:password@mongo:27017/notes_db?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:-your_secret_key_change_in_production}
+      DEBUG: "False"
+    depends_on:
+      - mongo
+    networks:
+      - notes_network
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: notes_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    depends_on:
+      - backend
+    networks:
+      - notes_network
+
+volumes:
+  mongo_data:
+
+networks:
+  notes_network:
+    driver: bridge
