@@ -78,4 +78,22 @@ notes-app/
 -   `PUT /api/notes/{note_id}` - Update an existing note.
 -   `DELETE /api/notes/{note_id}` - Delete a note.
 
+## 📸 Screenshots
+
+Here's a sneak peek of the application in action.
+
+### Authentication
+| Signup Page | Login Page |
+| :---: | :---: |
+| ![Signup Page](screenshots/signup.png) | ![Login Page](screenshots/login.png) |
+
+### Notes Management
+| Notes Dashboard | Create Note | Edit Note |
+| :---: | :---: | :---: |
+| ![Notes Dashboard](screenshots/note_listing.png) | ![Create Note](screenshots/note_creation.png) | ![Edit Note](screenshots/edit_note.png) |
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
 
