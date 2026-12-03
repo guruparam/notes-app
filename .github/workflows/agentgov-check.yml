@@ -24,7 +24,7 @@ jobs:
           fi
           python -m pip install 'git+https://github.com/guruparam/agentgov@3b7fca98ff9c99cef7b117173dfd65d805d6a22d'
           git config --global --unset-all url."https://x-access-token:${ENGINE_TOKEN}@github.com/".insteadOf || true
-      - run: agentgov adapters --check
+      - run: agentgov adapters . --check
       - name: Verify governance receipt
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
