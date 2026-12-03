@@ -39,6 +39,25 @@ async def get_notes(user_id: str = Depends(get_current_user)):
         for note in notes
     ]
 
+@router.get("/{note_id}", response_model=NoteResponse)
+async def get_note(note_id: str, user_id: str = Depends(get_current_user)):
+    db = get_db()
+
+    # Scope by owner: another user's note is reported as not found, never as forbidden.
+    note = await db.notes.find_one({"_id": note_id, "user_id": user_id})
+    if not note:
+        raise HTTPException(status_code=404, detail="Note not found")
+
+    return {
+        "note_id": note["_id"],
+        "_id": note["_id"],
+        "note_title": note["note_title"],
+        "note_content": note["note_content"],
+        "user_id": note["user_id"],
+        "created_on": note["created_on"],
+        "last_update": note["last_update"]
+    }
+
 @router.post("", response_model=NoteResponse)
 async def create_note(note_data: NoteCreate, user_id: str = Depends(get_current_user)):
     db = get_db()
