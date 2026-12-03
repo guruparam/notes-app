@@ -22,7 +22,7 @@ jobs:
           if [ -n "$ENGINE_TOKEN" ]; then
             git config --global url."https://x-access-token:${ENGINE_TOKEN}@github.com/".insteadOf "https://github.com/"
           fi
-          python -m pip install 'git+https://github.com/guruparam/agentgov@8ebe5ea7ec6aa16aa91026a4e00a16d30225e9b3'
+          python -m pip install 'git+https://github.com/guruparam/agentgov@4cbc532847587e5c5e38e2a50b37914f18a97a12'
           git config --global --unset-all url."https://x-access-token:${ENGINE_TOKEN}@github.com/".insteadOf || true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
