@@ -22,8 +22,8 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: mongodb://admin:password@mongo:27017/notes_db?authSource=admin
-      JWT_SECRET: ${JWT_SECRET:-your_secret_key_change_in_production}
+      DATABASE_URL: mongodb://admin:password@mongo/notes_db?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
       DEBUG: "False"
     depends_on:
       - mongo
