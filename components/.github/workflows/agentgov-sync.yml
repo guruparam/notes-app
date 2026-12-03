@@ -1,0 +1,40 @@
+name: agentgov-sync
+on:
+  push:
+    branches: ['main']
+permissions:
+  contents: read
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'git+https://github.com/guruparam/agentgov@3b7fca98ff9c99cef7b117173dfd65d805d6a22d'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: guruparam/ai-governance
+          path: .governance
+          token: ${{ secrets.GOVERNANCE_PROPOSAL_TOKEN }}
+          persist-credentials: true
+      - name: Propose governance update
+        env:
+          GH_TOKEN: ${{ secrets.GOVERNANCE_PROPOSAL_TOKEN }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          agentgov sync propose --repo-root . --root .governance --write
+          cd .governance
+          if [ -n "$(git status --porcelain)" ]; then
+            branch="agentgov/proposal-${HEAD_SHA:0:12}"
+            git checkout -b "$branch"
+            git add -A
+            git -c user.name=agentgov -c user.email=agentgov@users.noreply.github.com \
+              commit -m "Governance proposal for ${HEAD_SHA:0:12}" -m "Agentgov-Origin: sync-proposal"
+            git push origin "$branch"
+            gh pr create --title "Governance proposal ${HEAD_SHA:0:12}" --body "Automated proposal. Human review required." --base main
+          fi

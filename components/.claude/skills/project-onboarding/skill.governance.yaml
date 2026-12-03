@@ -1,0 +1,9 @@
+schema_version: 1
+name: project-onboarding
+scope: org
+owner: mds
+version: 0.1.0
+mandatory: false
+source:
+  type: local
+  hash: sha256:d7cd78b469ed7d1b8a1cafe6805aa7a724cc2de3cd7ed9be01095b3b2cad7900
