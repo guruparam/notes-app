@@ -1,0 +1,9 @@
+schema_version: 1
+name: testing
+scope: org
+owner: mds
+version: 0.1.0
+mandatory: false
+source:
+  type: local
+  hash: sha256:f7de420a398435c637d35083d73341eaa76f1f01b28d7a550223e746760114fb

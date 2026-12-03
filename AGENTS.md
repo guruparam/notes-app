@@ -1,6 +1,6 @@
 # Agent instructions
 
-This repository is part of project `notes-app` (components: backend). Its rules are not stored here.
+This repository is part of project `notes-app` (components: backend, frontend). Its rules are not stored here.
 
 Before planning or changing anything:
 

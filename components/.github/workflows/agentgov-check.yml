@@ -1,0 +1,27 @@
+name: agentgov-check
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'git+https://github.com/guruparam/agentgov@3b7fca98ff9c99cef7b117173dfd65d805d6a22d'
+      - run: agentgov adapters --check
+      - name: Verify governance receipt
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: origin/${{ github.event.pull_request.base.ref }}
+          AGENTGOV_REMOTE_TEMPLATE: ${{ secrets.AGENTGOV_REMOTE_TEMPLATE }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr_body.md"
+          agentgov receipt verify --body-file "$RUNNER_TEMP/pr_body.md" --base-ref "$BASE_REF"

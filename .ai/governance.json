@@ -1,6 +1,7 @@
 {
   "components": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "mode": "channel",
   "project": "notes-app",

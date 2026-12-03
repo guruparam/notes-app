@@ -1,0 +1,9 @@
+schema_version: 1
+name: pull-requests
+scope: org
+owner: mds
+version: 0.1.0
+mandatory: false
+source:
+  type: local
+  hash: sha256:021e4673ec864b147566fd25699919ae35fd329226c3cc494ea12185a155a7a2

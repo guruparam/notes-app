@@ -27,7 +27,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GOVERNANCE_PROPOSAL_TOKEN }}
           HEAD_SHA: ${{ github.sha }}
         run: |
-          agentgov sync propose --repo-root . --root .governance --write || exit 0
+          agentgov sync propose --repo-root . --root .governance --write
           cd .governance
           if [ -n "$(git status --porcelain)" ]; then
             branch="agentgov/proposal-${HEAD_SHA:0:12}"
