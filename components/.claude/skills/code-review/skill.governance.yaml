@@ -1,9 +1,0 @@
-schema_version: 1
-name: code-review
-scope: org
-owner: mds
-version: 0.1.0
-mandatory: false
-source:
-  type: local
-  hash: sha256:f20c5dd1ba7dcc824dda2eb1c3716ad6a6d6b8ef4878406b31d0f4a4bc11fb92
