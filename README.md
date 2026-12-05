@@ -28,16 +28,16 @@ This project is a complete full-stack application demonstrating a modern web dev
     cd notes-app
     ```
 
-2.  **Configure the backend environment:**
-    Create and update the `.env` file for the backend.
+2.  **Set `JWT_SECRET`:**
+    Docker Compose reads `JWT_SECRET` from your shell or from a `.env` file in the
+    repository root (next to `docker-compose.yml`), and refuses to start without it.
+    `DATABASE_URL` is already set in `docker-compose.yml`, so you don't need to set it.
     ```bash
-    # Use the example file as a template
-    cp backend/.env.example backend/.env
+    # Either create a root .env file (it is git-ignored)...
+    echo "JWT_SECRET=$(openssl rand -hex 32)" > .env
 
-    # Now, open backend/.env and add your own JWT_SECRET
-    # Example:
-    DATABASE_URL=mongodb://admin:password@mongo:27017/notes_db?authSource=admin
-    JWT_SECRET=a-very-strong-and-secret-key-that-you-make-up
+    # ...or export it in the shell you run Compose from.
+    export JWT_SECRET="$(openssl rand -hex 32)"
     ```
 
 3.  **Build and run the containers:**
@@ -48,6 +48,16 @@ This project is a complete full-stack application demonstrating a modern web dev
 4.  **You're all set!**
     -   **Frontend**: [http://localhost:3000](http://localhost:3000)
     -   **API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+### Running the backend tests
+
+The tests use fakes for MongoDB, so no database is needed. Use Python 3.11 (the version in `backend/Dockerfile`).
+
+```bash
+cd backend
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+```
 
 ## Project Structure
 
@@ -73,10 +83,17 @@ notes-app/
 
 ### Notes
 
+All notes endpoints need an `Authorization: Bearer <token>` header.
+
 -   `GET /api/notes` - Get all notes for the logged-in user.
+-   `GET /api/notes/{note_id}` - Get one of your notes. Another user's note returns 404.
 -   `POST /api/notes` - Create a new note.
 -   `PUT /api/notes/{note_id}` - Update an existing note.
 -   `DELETE /api/notes/{note_id}` - Delete a note.
+
+### Health
+
+-   `GET /health` - Returns `{"status": "ok"}`. No token needed.
 
 ## 📸 Screenshots
 

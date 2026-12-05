@@ -1,0 +1,18 @@
+# Build context for the backend image (docker-compose.yml: backend, context "./backend").
+# The Dockerfile runs `COPY . .`, so anything not listed here ends up in the image.
+
+# Secrets and local environment files; Compose passes JWT_SECRET and DATABASE_URL as environment variables
+**/.env*
+
+# Python caches
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+
+# Tests and test-only dependencies (run outside the image)
+tests/
+requirements-dev.txt
+
+# Not needed at runtime
+Dockerfile
+.dockerignore

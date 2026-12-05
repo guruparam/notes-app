@@ -1,2 +1,4 @@
 pytest
-httpx
+# starlette 0.27 TestClient (fastapi==0.104.1) passes app= to httpx.Client;
+# httpx 0.28 removed that argument, so every TestClient test errors.
+httpx<0.28
