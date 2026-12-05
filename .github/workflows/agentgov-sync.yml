@@ -19,10 +19,12 @@ jobs:
         env:
           ENGINE_TOKEN: ${{ secrets.AGENTGOV_ENGINE_TOKEN }}
         run: |
+          # a secret pasted in the GitHub UI can carry a trailing newline or spaces
+          ENGINE_TOKEN="$(printf '%s' "$ENGINE_TOKEN" | tr -d '[:space:]')"
           if [ -n "$ENGINE_TOKEN" ]; then
             git config --global url."https://x-access-token:${ENGINE_TOKEN}@github.com/".insteadOf "https://github.com/"
           fi
-          python -m pip install 'git+https://github.com/guruparam/agentgov@3b7fca98ff9c99cef7b117173dfd65d805d6a22d'
+          python -m pip install 'git+https://github.com/guruparam/agentgov@f2b07b6fa605dd85e4cf0c231578eb859b295618'
           git config --global --unset-all url."https://x-access-token:${ENGINE_TOKEN}@github.com/".insteadOf || true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
