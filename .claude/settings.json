@@ -10,6 +10,16 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agentgov session prompt --format claude-hook --agent claude-code"
+          }
+        ]
+      }
     ]
   }
 }
